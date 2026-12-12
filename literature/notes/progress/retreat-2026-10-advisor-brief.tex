@@ -1,0 +1,102 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[hmargin=2.2cm,top=1.8cm,bottom=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,xltabular}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{nosep,leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{headgray}{gray}{0.90}
+\newcommand{\sect}[1]{\par\medskip\noindent{\Large\bfseries #1}\par\smallskip}
+\newcommand{\subsect}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+
+\pagestyle{plain}
+\begin{document}
+
+% \begin{center}
+% {\Large\bfseries Retreat 报告方案}
+% \end{center}
+
+\sect{Topic II: Nonsmooth DC}
+Can DC structure break the dimension barrier in deterministic nonsmooth optimization?
+
+% \sect{Abstract}
+% {\small
+% Difference-of-convex (DC) structure is widely used in nonsmooth nonconvex optimization, yet it is unclear what it buys computationally. For general Lipschitz functions, exact stationarity cannot be certified in finite time, and deterministic methods for Goldstein stationarity face dimension-dependent lower bounds. This talk asks whether DC structure changes this picture. We first compare stationarity notions for $F=g-h$ (DC criticality, directional stationarity, Clarke and Goldstein stationarity) and illustrate the gap between DC criticality and genuine descent with simple examples. We then discuss which notions can be certified in finite time from component oracles, and close with open questions on oracle lower bounds for DC classes with bounded components.
+% }
+
+\subsect{Target Journal}
+Mathematical Programming, JMLR
+
+% \sect{挑战与应对}
+% \textbf{挑战一：idea 未成形。}
+% 报告按“问题导向”组织：前半讲已严格成立的部分（驻点概念对比、简单例子），后半列 2--3 个开放问题，明确请听众给意见。被问到尚无答案的问题时，直接说明仍在推进，并顺势请教。
+
+% \smallskip
+% \textbf{挑战二：泄露。}
+% retreat 为两组内部活动（约 20 人），但 Boț 组本身做 DC 算法，存在方向重叠。应对措施：
+% \begin{enumerate}[label=(\roman*)]
+% \item 报告前征得苏老师同意；
+% \item 只讲问题框架、已发表背景与简单例子；8 月主要结果的证明与关键构造不展示；
+% \item 不分发完整 slides，会后只发精简版；
+% \item 会前在仓库中保存带日期的版本作为时间记录；若主结果已稳定，可考虑先挂 arXiv。
+% \end{enumerate}
+% 披露档位（请您选）：(a) 只讲问题与背景；(b) 加上 8 月结果的结论，不给证明；(c) 全部展示。建议 (a) 或 (b)。
+% \newpage
+
+\subsect{听众}
+{\small
+\begin{xltabular}{\linewidth}{@{}L{3.4cm}Y@{}}
+\toprule
+\rowcolor{headgray}
+Name & Relevance \\
+\midrule
+\endhead
+\href{https://www.mat.univie.ac.at/\%7Erabot/}{\textbf{Radu Ioan Boț}}\newline\footnotesize Professor, Univ.\ Vienna &
+\textbf{Focus}: DC splitting algorithms, monotone operators, nonsmooth optimization\newline\textbf{Link}: Q0：两侧非光滑时，任何算法都无法在有限次 oracle 调用内保证达到同点近似 DC 临界，正侧必须做值松弛。[2] 的 $\varepsilon$-近似 KKT 恰好只对正侧凸部分取 $\varepsilon$-次微分，与此一致，但只有渐近保证 [1,2]\newline{\footnotesize [1] S. Banert and R. I. Boț. A general double-proximal gradient algorithm for d.c.\ programming. Math.\ Program., 2019.}\newline{\footnotesize [2] R. I. Boț, R. Nenov, and M. Tao. A full splitting algorithm for structured difference-of-convex programs. Appl.\ Numer.\ Math., 2026. \href{https://arxiv.org/abs/2505.02588}{arXiv:2505.02588}.} \\
+\href{https://www.arisdaniilidis.at/}{\textbf{Aris Daniilidis}}\newline\footnotesize Professor, TU Wien &
+\textbf{Focus}: variational analysis, Clarke subdifferential, metric slope\newline\textbf{Link}: Q1：$F_0$ 在原点对所有 DC 分解都临界，却不是 Clarke 驻点，涉及驻点层级与 slope 刻画 [3]；Q3：DC 类的插值与延拓\newline{\footnotesize [3] A. Daniilidis, L. Miclo, and D. Salas. Descent modulus and applications. J. Funct.\ Anal., 2024.} \\
+\href{https://scholar.google.com/citations?user=Q4CtaN4AAAAJ}{\textbf{Axel Böhm}}\newline\footnotesize Researcher, Univ.\ Vienna &
+\textbf{Focus}: weakly convex composite optimization, variable smoothing, minimax\newline\textbf{Link}: Q2（主结果）：VAC 的确定性复杂度为 $\Theta(\varepsilon^{-4})$，与弱凸情形相同；下界由弱凸困难实例加有界凸化项得到 [4]\newline{\footnotesize [4] A. Böhm and S. J. Wright. Variable smoothing for weakly convex composite functions. J. Optim.\ Theory Appl., 2021.} \\
+\href{https://sites.google.com/view/tri-minh-le/short-intro}{\textbf{Tri Minh Lê}}\newline\footnotesize Postdoc, Malitsky group &
+\textbf{Focus}: Lipschitz extensions, metric slope, Hamilton--Jacobi equations\newline\textbf{Link}: Q3：确定性下界需要把有限查询数据延拓为分量有界的 DC 函数，这决定 Kornowski 型指数困难实例能否进入 DC 类 [5]\newline{\footnotesize [5] A. Daniilidis, T. M. Lê, and F. Venegas Martínez. Absolutely minimal semi-Lipschitz extensions. Calc.\ Var.\ Partial Differential Equations, 2025.} \\
+\href{https://www.oeaw.ac.at/en/ari/our-team/nenov-rossen}{\textbf{Rossen Nenov}}\newline\footnotesize PhD student, Boț group &
+\textbf{Focus}: structured DC algorithms, audio signal processing\newline\textbf{Link}: VAC 证书：[2] 的 $\varepsilon$-近似 KKT 对应 VAC 中的正侧值松弛一项，文中没有停机准则，速率只在 KL 假设下给出，常数不显式；VAC 给出有限步可验证的版本 [2]\newline{\footnotesize [2] R. I. Boț, R. Nenov, and M. Tao. A full splitting algorithm for structured difference-of-convex programs. Appl.\ Numer.\ Math., 2026. \href{https://arxiv.org/abs/2505.02588}{arXiv:2505.02588}.} \\
+\bottomrule
+\end{xltabular}
+}
+
+% \newpage
+% \sect{附：可以带到会上的三个问题}
+
+% \textbf{问题 1：slope 与 DC 临界性的缺口。}
+% 对 $F=g-h$（$g,h$ 为有限凸函数），由 $F'(x;d)=g'(x;d)-h'(x;d)$ 及极小极大交换，可得
+% $$
+% \lvert\nabla F\rvert(x)=\max_{v\in\partial h(x)}\operatorname{dist}\bigl(v,\partial g(x)\bigr).
+% $$
+% 左边是 metric slope，与 DC 分解无关；DCA 常用的临界性度量取 $\min_{v\in\partial h(x)}$，依赖分解。以
+% $$
+% F_0(x)=\max\{0,x_1,x_2\}-\max\{0,-x_1,-x_2\}
+% $$
+% 为例：原点处 $\partial g(0)\cap\partial h(0)=\{0\}$，原点为 DC 临界点；但 $\lvert\nabla F_0\rvert(0)=\operatorname{dist}\bigl(-e_1,\operatorname{conv}\{0,e_1,e_2\}\bigr)=1$。请教：该刻画是否已有文献；有限时间可验证的近似 slope 应如何定义。（推导为初步结果，待核。）
+
+% \medskip
+% \textbf{问题 2：可微 DC 函数是否必为 $C^1$？}
+% 一维情形成立：$g,h$ 的右导数右连续、左导数左连续，$F$ 可微时 $F'$ 同时左右连续。若高维也成立，Daniilidis 等人的 Clarke 病态构造（可微但次微分任意大）就被 DC 类排除。（一维论证为初步推导，高维待查。）
+
+% \medskip
+% \textbf{问题 3：DC 类的插值与延拓。}
+% 确定性下界需要 resisting oracle：给定查询点 $x_i$ 上的函数值与分量次梯度 $(u_i,v_i)$，何时存在 Lipschitz 常数受控的凸函数 $g,h$，使 $g-h$ 与之相容且 $u_i\in\partial g(x_i)$、$v_i\in\partial h(x_i)$？这决定 Kornowski 型指数困难实例能否搬到分量有界的 DC 类。
+
+% \sect{附：建议补引}
+% {\small
+% Banert--Boț, \emph{A general double-proximal gradient algorithm for d.c.\ programming}, Math.\ Program.\ 178 (2019)；
+% Boț--Nenov--Tao, \emph{A full splitting algorithm for structured difference-of-convex programs}, Appl.\ Numer.\ Math.\ 225 (2026), \href{https://arxiv.org/abs/2505.02588}{arXiv:2505.02588}。当前初稿均未引用。
+% }
+
+\end{document}

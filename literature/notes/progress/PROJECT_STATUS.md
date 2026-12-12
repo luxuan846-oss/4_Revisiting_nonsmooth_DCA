@@ -18,6 +18,12 @@
 - 结合 GPT Pro 第二轮评议后调整：主线改为“普通分量 oracle 下 DC 结构能否打破确定性 Goldstein 的指数障碍”。助手推导两点（待核）：(1) Kornowski 2609.23837 的指数困难实例不在有界 DC 类中，否则与 Kong–Lewis 的维数无关上界矛盾；(2) $F_0=\max\{0,x_1,x_2\}-\max\{0,-x_1,-x_2\}$ 在原点对**所有**凸分解都 DC 临界，但不是 Clarke 驻点，证明见 [gpt-proofs](../gpt-proofs/irremovable-pseudo-criticality-2026-10-16.md)。
 - 讨论后的论文结构（主线：确定性方法在弱凸之外能否保住 $\Theta(\varepsilon^{-4})$；Q0 不可达 → VAC → Q1 含义 → Q2 确定性上下界 → Q3 确定性边界，按出现顺序编号）见 [论文结构](../project/paper-structure-2026-10-16.md)。尚待用户与合作者确认。全文逻辑与新见解核查 prompt：[gptpro-logic-and-insight-audit-prompt](../prompts/gptpro-logic-and-insight-audit-prompt.md)。
 
+## 2026-10-16 Q3 卖点定位（助手建议，待用户确认）
+
+- 已核摘要：Jordan et al. COLT 2023 给确定性 $\Omega(d)$；Kornowski arXiv 2609.23837 给确定性 $(1/\varepsilon)^{\Omega(d)}$，一般 Lipschitz 类上随机化带来指数优势；Kong–Lewis 用专门次梯度 oracle 在 DC 类上确定性、维数无关，$O(\varepsilon^{-5})$。
+- 建议主叙事：一般类确定性代价为指数；有界分量 DC 类加普通分量查询降为 $\widetilde O(n)$，且 $\Omega(n)$ 不可去；方向 oracle 下为 0。即“方向信息恰好值一个维数因子”。精度上的 $\varepsilon^{-1}$ 代价 Kong–Lewis 已付，不是本文新增。
+- 修正上文推导 (1)：Kornowski 的下界针对 $F$ 的一阶 oracle，Kong–Lewis 用更强的方向 oracle，二者并不矛盾，不能据此推出困难实例不在有界 DC 类中。需直接判断该实例能否写成有界分量 DC；若能，则“指数→近线性”的来源是分量查询而非结构本身，叙述须相应调整。
+
 ## 用户已确定的方向
 
 - 与苏文藻老师合作本篇非光滑 DC 论文。
